@@ -445,7 +445,7 @@
             <p class="text-slate-600 text-sm mt-1">Messages route directly to Vincent's inbox.</p>
 
             <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" class="mt-6 space-y-4">
-              <input type="hidden" name="access_key" value="1ecd23c6-54fd-459b-9ec5-14a6e982ebf8" />
+              <input type="hidden" name="access_key" value="6bed7910-4af9-404e-b9b5-79b223c15edd" />
               <input type="hidden" name="subject" value="New Portfolio Inquiry for Vincent Ian Abulucion" />
               <input type="hidden" name="from_name" value="Vincent Portfolio Contact Form" />
               <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
@@ -646,6 +646,7 @@
       formStatus.classList.add('hidden');
 
       const formData = new FormData(contactForm);
+      formData.delete('botcheck');
       const object = Object.fromEntries(formData);
       const json = JSON.stringify(object);
 
