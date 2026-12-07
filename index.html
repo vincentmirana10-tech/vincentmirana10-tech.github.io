@@ -6,15 +6,26 @@
   <title>Vincent Ian Abulucion | Operations &amp; Team Leader Portfolio</title>
   <style>
     :root {
+      /* Blue Interactive Portfolio Palette */
+      --blue-void: #07101f;
+      --blue-deep: #0a1628;
+      --blue-card: #0f2544;
+      --blue-border: #1e3a6e;
+      --cobalt-glow: #3b82f6;
+      --cobalt-bright: #60a5fa;
+      --cyan-accent: #38bdf8;
+      --emerald-bright: #10b981;
+      --text-ice: #f8fafc;
+      --text-blue-muted: #94a3b8;
+
+      /* 4-Page Resume Palette */
       --navy-dark: #0f172a;
       --navy-mid: #1e293b;
       --cobalt: #1d4ed8;
-      --cobalt-light: #eff6ff;
       --emerald: #047857;
       --slate-text: #334155;
       --slate-muted: #64748b;
       --border-light: #cbd5e1;
-      --bg-page: #f1f5f9;
       --bg-card: #ffffff;
     }
 
@@ -30,35 +41,34 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--slate-text);
-      line-height: 1.5;
+      background-color: var(--blue-void);
+      color: var(--text-ice);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease;
     }
 
-    a {
-      color: var(--cobalt);
-      text-decoration: none;
+    body.resume-mode {
+      background-color: #e2e8f0;
+      color: var(--slate-text);
     }
 
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* Sticky Top Control Toolbar (Hidden on Print) */
+    /* ================= STICKY TOP CONTROL BAR ================= */
     .control-bar {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background-color: var(--navy-dark);
+      background: rgba(7, 16, 31, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--blue-border);
       color: #ffffff;
-      padding: 10px 20px;
+      padding: 10px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
     .control-group {
@@ -69,65 +79,577 @@
     }
 
     .btn-control {
-      background-color: #1e293b;
+      background-color: var(--blue-card);
       color: #f8fafc;
-      border: 1px solid #475569;
-      padding: 7px 14px;
-      border-radius: 6px;
+      border: 1px solid var(--blue-border);
+      padding: 8px 15px;
+      border-radius: 7px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
     }
 
     .btn-control:hover {
-      background-color: #334155;
-      border-color: #94a3b8;
+      background-color: #16335e;
+      border-color: var(--cobalt-bright);
     }
 
     .btn-flip {
-      background-color: var(--cobalt);
-      border-color: #2563eb;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #60a5fa;
       color: #ffffff;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
     }
 
     .btn-flip:hover {
-      background-color: #1e40af;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
     }
 
     .btn-print {
-      background-color: var(--emerald);
-      border-color: #059669;
+      background-color: #059669;
+      border-color: #34d399;
       color: #ffffff;
     }
 
     .btn-print:hover {
-      background-color: #065f46;
+      background-color: #047857;
     }
 
     .status-pill {
       font-size: 12px;
+      color: var(--cyan-accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       VIEW 1: BLUE INTERACTIVE PORTFOLIO (DEFAULT VIEW)
+       ===================================================================== */
+    .portfolio-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Portfolio Navbar */
+    .p-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      background-color: var(--blue-deep);
+      border: 1px solid var(--blue-border);
+      border-radius: 12px;
+      padding: 14px 22px;
+      margin-bottom: 24px;
+    }
+
+    .p-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .p-monogram {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
+    }
+
+    .p-brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .p-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .p-nav-links a {
       color: #cbd5e1;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 4px 10px;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .p-nav-links a:hover {
+      color: var(--cyan-accent);
+    }
+
+    /* Portfolio Hero Section */
+    .p-hero {
+      background: linear-gradient(145deg, var(--blue-deep) 0%, var(--blue-card) 100%);
+      border: 1px solid var(--blue-border);
+      border-left: 5px solid var(--cobalt-glow);
+      border-radius: 14px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 28px;
+      margin-bottom: 26px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .p-hero-main {
+      flex: 1;
+    }
+
+    .p-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .p-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .p-hero-name {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .p-hero-role {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--cyan-accent);
+      margin-bottom: 14px;
+    }
+
+    .p-hero-bio {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      max-width: 680px;
+    }
+
+    /* Direct Contact Pills with Copy Buttons */
+    .p-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .p-contact-item {
+      background: rgba(7, 16, 31, 0.65);
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .p-contact-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p-contact-lbl {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-blue-muted);
+      font-weight: 700;
+    }
+
+    .p-contact-val a {
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .p-contact-val a:hover {
+      color: var(--cyan-accent);
+      text-decoration: underline;
+    }
+
+    .btn-copy {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: var(--cobalt-bright);
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--cobalt-glow);
+      color: #ffffff;
+    }
+
+    /* Portfolio Portrait Frame */
+    .p-portrait-frame {
+      width: 170px;
+      height: 205px;
+      border-radius: 12px;
+      border: 2px solid var(--cobalt-glow);
+      background-color: #07101f;
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.3);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .p-portrait-placeholder {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 14px;
+    }
+
+    .p-portrait-placeholder strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 28px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    /* 4 Interactive KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background-color: var(--blue-deep);
+      border: 1px solid var(--blue-border);
+      border-top: 3px solid var(--cobalt-glow);
+      border-radius: 10px;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .kpi-card:hover,
+    .kpi-card.active {
+      background-color: var(--blue-card);
+      border-color: var(--cyan-accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .kpi-num {
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .kpi-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--cyan-accent);
+      margin-bottom: 4px;
+    }
+
+    .kpi-hint {
+      font-size: 11px;
+      color: var(--text-blue-muted);
+    }
+
+    .kpi-detail-drawer {
+      background-color: var(--blue-card);
+      border: 1px solid var(--cobalt-glow);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Section Card Wrapper in Portfolio */
+    .p-section {
+      background-color: var(--blue-deep);
+      border: 1px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 26px;
+    }
+
+    .p-sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--blue-border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .p-sec-title {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .p-sec-sub {
+      font-size: 12px;
+      color: var(--cyan-accent);
+      font-weight: 600;
+    }
+
+    /* Interactive Tabs */
+    .p-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .p-tab-btn {
+      background-color: var(--blue-void);
+      border: 1px solid var(--blue-border);
+      color: #cbd5e1;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .p-tab-btn:hover {
+      border-color: var(--cobalt-bright);
+      color: #ffffff;
+    }
+
+    .p-tab-btn.active {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border-color: #60a5fa;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .p-tab-content {
+      background-color: var(--blue-card);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--cyan-accent);
+      border-radius: 10px;
+      padding: 20px 22px;
+    }
+
+    .p-tab-content h3 {
+      font-size: 16.5px;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .p-tab-content p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .p-tab-content ul {
+      margin-left: 18px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .p-tab-content li {
+      margin-bottom: 7px;
+    }
+
+    /* Sector Career Cards */
+    .p-role-card {
+      background-color: var(--blue-card);
+      border: 1px solid var(--blue-border);
+      border-left: 4px solid var(--cobalt-glow);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+
+    .p-role-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .p-role-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .p-role-name span {
+      color: var(--cyan-accent);
+    }
+
+    .p-role-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cobalt-bright);
+      background: rgba(59, 130, 246, 0.14);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
-    /* Main Container */
-    .wrapper {
+    .p-role-sector {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-blue-muted);
+      margin-bottom: 8px;
+    }
+
+    .p-role-card ul {
+      margin-left: 18px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .p-role-card li {
+      margin-bottom: 5px;
+    }
+
+    /* Recruiter Quick-Message Web3Forms Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .form-input,
+    .form-textarea {
+      background-color: var(--blue-void);
+      border: 1px solid var(--blue-border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--cyan-accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-submit-form {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-submit-form:hover {
+      opacity: 0.92;
+    }
+
+    .form-feedback {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #34d399;
+    }
+
+    /* =====================================================================
+       VIEW 2: 4-PAGE PRINTABLE RESUME (EXACT LAYOUT & ACTIVE LINKS)
+       ===================================================================== */
+    .resume-wrapper {
       max-width: 860px;
       margin: 24px auto 48px;
       padding: 0 12px;
     }
 
-    /* Resume Page Sheet Styling */
     .resume-sheet {
       background: var(--bg-card);
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
       padding: 42px 48px 32px;
       margin-bottom: 28px;
       position: relative;
@@ -135,9 +657,18 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 1080px;
+      color: var(--slate-text);
     }
 
-    /* Top Header Navigation Bar inside Page 1 */
+    .resume-sheet a {
+      color: var(--cobalt);
+      text-decoration: none;
+    }
+
+    .resume-sheet a:hover {
+      text-decoration: underline;
+    }
+
     .brand-nav {
       display: flex;
       align-items: center;
@@ -183,11 +714,6 @@
       color: var(--navy-mid);
     }
 
-    .nav-links a:hover {
-      color: var(--cobalt);
-    }
-
-    /* Profile Card (Matches Screenshot Exactly) */
     .profile-card {
       border: 1px solid var(--border-light);
       border-left: 5px solid var(--navy-dark);
@@ -259,7 +785,6 @@
       margin: 0 5px;
     }
 
-    /* Portrait Box */
     .portrait-box {
       width: 128px;
       height: 154px;
@@ -298,25 +823,6 @@
       font-family: Georgia, serif;
     }
 
-    .portrait-overlay-hint {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(15, 23, 42, 0.85);
-      color: #ffffff;
-      font-size: 10px;
-      text-align: center;
-      padding: 4px;
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    .portrait-box:hover .portrait-overlay-hint {
-      opacity: 1;
-    }
-
-    /* Summary Paragraph */
     .summary-text {
       font-size: 13.5px;
       color: var(--slate-text);
@@ -324,7 +830,6 @@
       margin-bottom: 18px;
     }
 
-    /* 4-Column Metric Strip */
     .metrics-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -358,7 +863,6 @@
       line-height: 1.3;
     }
 
-    /* Section Headings */
     .section-header {
       display: flex;
       align-items: baseline;
@@ -381,7 +885,6 @@
       color: var(--navy-mid);
     }
 
-    /* Data Tables */
     .data-table {
       width: 100%;
       border-collapse: collapse;
@@ -417,7 +920,6 @@
       width: 30%;
     }
 
-    /* Experience Role Blocks */
     .role-block {
       border-left: 3.5px solid var(--navy-dark);
       padding-left: 14px;
@@ -484,7 +986,6 @@
       color: var(--navy-dark);
     }
 
-    /* Contact Page Callout Box */
     .contact-callout {
       border: 1px solid var(--border-light);
       border-left: 4px solid var(--navy-dark);
@@ -500,7 +1001,6 @@
       line-height: 1.45;
     }
 
-    /* Page Footer */
     .sheet-footer {
       border-top: 1px solid var(--border-light);
       padding-top: 10px;
@@ -511,100 +1011,19 @@
       color: var(--slate-muted);
     }
 
-    /* ================= PORTFOLIO FLIP VIEW ================= */
-    .hidden {
-      display: none !important;
-    }
-
-    .portfolio-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
-      padding: 36px 42px;
-      margin-bottom: 24px;
-    }
-
-    .tab-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      padding: 8px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      border: 1px solid var(--border-light);
-      background: #f8fafc;
-      color: var(--navy-mid);
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--navy-dark);
-      color: #ffffff;
-      border-color: var(--navy-dark);
-    }
-
-    .tab-panel {
-      border: 1px solid var(--border-light);
-      border-left: 4px solid var(--cobalt);
-      background: #f8fafc;
-      padding: 18px 20px;
-      font-size: 13.5px;
-    }
-
-    .tab-panel h4 {
-      color: var(--navy-dark);
-      margin-bottom: 8px;
-      font-size: 15px;
-    }
-
-    .tab-panel ul {
-      margin-left: 18px;
-      margin-top: 8px;
-    }
-
-    .tab-panel li {
-      margin-bottom: 6px;
-    }
-
-    .copy-badge {
-      display: inline-block;
-      margin-left: 8px;
-      padding: 2px 7px;
-      font-size: 11px;
-      font-weight: 600;
-      background: #e2e8f0;
-      color: var(--navy-dark);
-      border-radius: 4px;
-      cursor: pointer;
-      border: none;
-    }
-
-    .copy-badge:hover {
-      background: #cbd5e1;
-    }
-
     /* ================= PRINT MEDIA QUERIES ================= */
     @media print {
       body {
-        background: #ffffff;
+        background: #ffffff !important;
       }
       .control-bar,
-      .portrait-overlay-hint,
-      .copy-badge {
-        display: none !important;
-      }
       #portfolio-view {
         display: none !important;
       }
       #resume-view {
         display: block !important;
       }
-      .wrapper {
+      .resume-wrapper {
         max-width: 100%;
         margin: 0;
         padding: 0;
@@ -622,34 +1041,23 @@
         page-break-after: auto;
         break-after: auto;
       }
-      a {
-        color: var(--cobalt) !important;
-        text-decoration: none !important;
-      }
     }
 
-    @media (max-width: 720px) {
-      .resume-sheet,
-      .portfolio-card {
-        padding: 24px 18px;
-        min-height: auto;
-      }
+    @media (max-width: 780px) {
+      .p-hero,
       .profile-card {
         flex-direction: column-reverse;
       }
-      .portrait-box {
-        width: 110px;
-        height: 132px;
-      }
+      .kpi-grid,
       .metrics-strip {
         grid-template-columns: repeat(2, 1fr);
       }
-      .metric-cell:nth-child(2) {
-        border-right: none;
+      .form-grid {
+        grid-template-columns: 1fr;
       }
-      .metric-cell:nth-child(1),
-      .metric-cell:nth-child(2) {
-        border-bottom: 1px solid var(--border-light);
+      .resume-sheet {
+        padding: 24px 18px;
+        min-height: auto;
       }
       .contact-grid {
         grid-template-columns: 1fr;
@@ -662,12 +1070,12 @@
   <!-- Hidden File Input for Uploading Headshot -->
   <input type="file" id="photo-input" accept="image/*" class="hidden" />
 
-  <!-- Top Interactive Bar (Does not print) -->
+  <!-- Sticky Control Bar -->
   <div class="control-bar" id="top-bar">
     <div class="control-group">
       <button type="button" class="btn-control btn-flip" id="flip-toggle-btn" onclick="toggleView()">
         <span>⇄</span>
-        <span id="flip-btn-label">Flip to Interactive Portfolio View</span>
+        <span id="flip-btn-label">Flip to 4-Page Printable Resume</span>
       </button>
       <button type="button" class="btn-control" onclick="document.getElementById('photo-input').click()">
         <span>📷</span>
@@ -675,465 +1083,369 @@
       </button>
     </div>
     <div class="control-group">
-      <span class="status-pill" id="view-indicator">Viewing: 4-Page Printable Resume</span>
+      <span class="status-pill" id="view-indicator">Viewing: Blue Interactive Portfolio</span>
       <button type="button" class="btn-control btn-print" onclick="printResume()">
         <span>🖨️</span>
-        <span>Print / Save as PDF</span>
+        <span>Print / Save PDF</span>
       </button>
     </div>
   </div>
 
-  <div class="wrapper" id="top">
+  <!-- =====================================================================
+       VIEW 1: BLUE INTERACTIVE PORTFOLIO (DEFAULT LANDING VIEW)
+       ===================================================================== -->
+  <main id="portfolio-view" class="portfolio-shell">
+    <!-- Top Portfolio Nav -->
+    <nav class="p-nav" aria-label="Portfolio Navigation">
+      <div class="p-brand">
+        <span class="p-monogram">VA</span>
+        <span class="p-brand-title">Vincent Ian Abulucion &bull; Operations &amp; Team Leader</span>
+      </div>
+      <div class="p-nav-links">
+        <a href="#p-playbook">Floor Playbook</a>
+        <a href="#p-experience">Track Record</a>
+        <a href="#p-contact">Recruiter Contact</a>
+        <a href="javascript:void(0)" onclick="toggleView()">4-Page Resume &rarr;</a>
+      </div>
+    </nav>
 
-    <!-- =====================================================================
-         VIEW 1: 4-PAGE PRINTABLE TEAM LEADER RESUME
-         ===================================================================== -->
-    <div id="resume-view">
+    <!-- Hero Showcase -->
+    <section class="p-hero">
+      <div class="p-hero-main">
+        <div class="p-badge">
+          <span class="p-dot"></span>
+          <span>METRO MANILA, PHILIPPINES &bull; AVAILABLE NOW FOR TEAM LEADER &amp; OPERATIONS ROLES</span>
+        </div>
+        <h1 class="p-hero-name">Vincent Ian Abulucion</h1>
+        <div class="p-hero-role">
+          BPO Team Leader &amp; Operations Leader &bull; People Development &amp; Service Delivery Governance
+        </div>
+        <p class="p-hero-bio">
+          Hands-on Operations &amp; Team Leader with 20+ years of progressive leadership across healthcare BPO operations, global banking, collections, and instructional delivery. Proven track record in real-time floor governance, SLA &amp; QA attainment, structured frontline coaching, and critical client escalation management.
+        </p>
 
-      <!-- ==================== PAGE 1 OF 4 ==================== -->
-      <section class="resume-sheet" id="page-1">
-        <div>
-          <!-- Top Brand Navigation -->
-          <header class="brand-nav">
-            <div class="brand-left">
-              <span class="monogram">VA</span>
-              <span class="brand-title">Operations Leader Portfolio</span>
+        <!-- Clickable Contact & Copy Grid -->
+        <div class="p-contact-grid">
+          <div class="p-contact-item">
+            <div class="p-contact-left">
+              <span class="p-contact-lbl">Main Phone (Tap to Dial)</span>
+              <span class="p-contact-val">
+                <a href="tel:09454213468">09454213468</a> &bull; <a href="tel:+639454213468">+63 945 421 3468</a>
+              </span>
             </div>
-            <nav class="nav-links" aria-label="Resume Sections">
-              <a href="#about">About</a>
-              <a href="#profile">Profile</a>
-              <a href="#experience">Experience</a>
-              <a href="#competencies">Competencies</a>
-              <a href="#education">Education</a>
-              <a href="#contact">Contact</a>
-            </nav>
-          </header>
-
-          <!-- Hero Profile Card -->
-          <div class="profile-card" id="about">
-            <div class="profile-info">
-              <div class="availability-tag">
-                METRO MANILA, PHILIPPINES &bull; AVAILABLE NOW FOR TEAM LEADER &amp; OPERATIONS ROLES
-              </div>
-              <h1 class="hero-name">Vincent Ian Abulucion</h1>
-              <div class="hero-tagline">
-                Operations &amp; Team Leader | People Development &amp; Service Delivery Governance
-              </div>
-
-              <div class="contact-grid">
-                <div class="contact-label">Main Phone:</div>
-                <div class="contact-val">
-                  <a href="tel:09454213468">09454213468</a> (Domestic)
-                  <span class="divider-pipe">|</span>
-                  <a href="tel:+639454213468">+63 945 421 3468</a> (Int'l)
-                </div>
-
-                <div class="contact-label">Backup Phone:</div>
-                <div class="contact-val">
-                  <a href="tel:09423362522">09423362522</a> (Domestic)
-                  <span class="divider-pipe">|</span>
-                  <a href="tel:+639423362522">+63 942 336 2522</a> (Int'l)
-                </div>
-
-                <div class="contact-label">Primary Email:</div>
-                <div class="contact-val">
-                  <a href="mailto:vincentmirana.10@gmail.com">vincentmirana.10@gmail.com</a>
-                </div>
-
-                <div class="contact-label">Alt. Email:</div>
-                <div class="contact-val">
-                  <a href="mailto:abc360.a.abenching1@gmail.com">abc360.a.abenching1@gmail.com</a>
-                </div>
-
-                <div class="contact-label">LinkedIn:</div>
-                <div class="contact-val">
-                  <a href="https://www.linkedin.com/in/VIA111514" target="_blank" rel="noopener noreferrer">linkedin.com/in/VIA111514</a>
-                </div>
-
-                <div class="contact-label">Web Portfolio:</div>
-                <div class="contact-val">
-                  <a href="https://vincentmirana10-tech.github.io" target="_blank" rel="noopener noreferrer">vincentmirana10-tech.github.io</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Portrait Photo Container -->
-            <div class="portrait-box" onclick="document.getElementById('photo-input').click()" title="Click to upload your headshot photo">
-              <img id="resume-photo-img" src="profile.jpg" alt="Vincent Ian Abulucion" onload="this.style.display='block'; document.getElementById('resume-photo-placeholder').style.display='none';" onerror="this.style.display='none'; document.getElementById('resume-photo-placeholder').style.display='block';" />
-              <div class="portrait-placeholder" id="resume-photo-placeholder">
-                <strong>VA</strong>
-                Click to add<br/>your portrait
-              </div>
-              <div class="portrait-overlay-hint">Change Photo</div>
-            </div>
+            <button type="button" class="btn-copy" onclick="copyText('09454213468', this)">Copy</button>
           </div>
 
-          <!-- Professional Summary -->
-          <p class="summary-text">
-            Hands-on Team Leader and Operations Manager with over 20 years of progressive leadership experience across healthcare BPO operations, global banking, customer service, collections, and instructional delivery. Proven track record in stabilizing floor workflows, coaching frontline specialists, enforcing SLA and quality compliance, and resolving critical client escalations.
-          </p>
-
-          <!-- 4-Column Key Metrics Strip -->
-          <div class="metrics-strip">
-            <div class="metric-cell">
-              <div class="metric-num">20+ Years</div>
-              <div class="metric-sub">BPO &amp; Frontline<br/>Team Leadership</div>
+          <div class="p-contact-item">
+            <div class="p-contact-left">
+              <span class="p-contact-lbl">Backup Phone (Tap to Dial)</span>
+              <span class="p-contact-val">
+                <a href="tel:09423362522">09423362522</a> &bull; <a href="tel:+639423362522">+63 942 336 2522</a>
+              </span>
             </div>
-            <div class="metric-cell">
-              <div class="metric-num">4 Industries</div>
-              <div class="metric-sub">Healthcare, Banking, BPO<br/>&amp; EdTech</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-num">SLA &amp; QA</div>
-              <div class="metric-sub">End-to-End Delivery<br/>Governance</div>
-            </div>
-            <div class="metric-cell">
-              <div class="metric-num">18 MPA Units</div>
-              <div class="metric-sub">Graduate Public<br/>Administration</div>
-            </div>
+            <button type="button" class="btn-copy" onclick="copyText('09423362522', this)">Copy</button>
           </div>
 
-          <!-- Leadership Profile Table -->
-          <div id="profile">
-            <div class="section-header">
-              <h2 class="section-title">Leadership Profile</h2>
-              <a href="#top" class="top-link">Top &uarr;</a>
+          <div class="p-contact-item">
+            <div class="p-contact-left">
+              <span class="p-contact-lbl">Primary Email</span>
+              <span class="p-contact-val">
+                <a href="mailto:vincentmirana.10@gmail.com">vincentmirana.10@gmail.com</a>
+              </span>
             </div>
+            <button type="button" class="btn-copy" onclick="copyText('vincentmirana.10@gmail.com', this)">Copy</button>
+          </div>
 
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Profile Dimension</th>
-                  <th>Team Leader &amp; Operations Summary</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="td-bold">Core Focus</td>
-                  <td>BPO Team Leadership, Floor Management, SLA &amp; KPI Governance, Escalation Handling &amp; Frontline Coaching</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Leadership Tenure</td>
-                  <td>20+ Years Progressive Multi-Sector Experience across Global &amp; Local Delivery Centers</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Domain Strengths</td>
-                  <td>Healthcare BPO Operations, Global Banking, Collections, Customer Service &amp; Instructional Mentoring</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Core Focus Tags</td>
-                  <td>BPO Team Leadership &bull; Healthcare Operations &bull; Banking &amp; Collections &bull; SLA &amp; QA Governance &bull; Frontline Coaching</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Academic Background</td>
-                  <td>Bachelor of Science in Physical Therapy (BSPT) | Master in Public Administration (18 Graduate Units)</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Work Setup &amp; Location</td>
-                  <td>Metro Manila, Philippines &bull; Open to Onsite, Hybrid, or Remote Team Leader &amp; Operations Roles</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="p-contact-item">
+            <div class="p-contact-left">
+              <span class="p-contact-lbl">Alternative Email &amp; LinkedIn</span>
+              <span class="p-contact-val">
+                <a href="mailto:abc360.a.abenching1@gmail.com">abc360.a.abenching1@gmail.com</a> &bull;
+                <a href="https://www.linkedin.com/in/VIA111514" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </span>
+            </div>
+            <button type="button" class="btn-copy" onclick="copyText('https://www.linkedin.com/in/VIA111514', this)">Copy URL</button>
           </div>
         </div>
+      </div>
 
-        <footer class="sheet-footer">
-          <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
-          <span>Page 1 of 4</span>
-        </footer>
-      </section>
-
-      <!-- ==================== PAGE 2 OF 4 ==================== -->
-      <section class="resume-sheet" id="experience">
-        <div>
-          <div class="section-header">
-            <h2 class="section-title">Professional Leadership Experience</h2>
-            <a href="#top" class="top-link">Top &uarr;</a>
-          </div>
-
-          <!-- Role 1: Carelon -->
-          <article class="role-block">
-            <div class="role-header">
-              <div class="role-title">Assistant Manager &mdash; <span class="role-company">Carelon Global Solutions Philippines</span></div>
-              <div class="role-date">February 2021 &ndash; August 2025</div>
-            </div>
-            <div class="role-sector">Sector: Healthcare BPO Operations</div>
-            <ul class="role-bullets">
-              <li>Directed daily healthcare BPO operations, real-time capacity alignment, and floor delivery routines to ensure consistent adherence to client SLAs and quality standards.</li>
-              <li>Guided team leads and frontline specialists through structured coaching cadences, QA score calibrations, and individualized performance improvement plans.</li>
-              <li>Managed critical client escalations, root-cause investigations, and cross-functional workflow alignment across onshore and offshore stakeholders.</li>
-            </ul>
-            <div class="role-tags">
-              <strong>Competencies Applied:</strong> Healthcare Operations &bull; Operational Governance &bull; Frontline Coaching &bull; Business Reviews
-            </div>
-          </article>
-
-          <!-- Role 2: OBPO -->
-          <article class="role-block secondary-border">
-            <div class="role-header">
-              <div class="role-title">Team Leader &mdash; <span class="role-company">OBPO</span></div>
-              <div class="role-date">August 2020 &ndash; January 2021</div>
-            </div>
-            <div class="role-sector">Sector: Education &amp; BPO Customer Service Operations</div>
-            <ul class="role-bullets">
-              <li>Supervised frontline customer service teams, maintaining daily attendance discipline, queue adherence, AHT efficiency, and quality compliance targets.</li>
-              <li>Conducted regular side-by-side coaching sessions, huddles, and scorecard reviews to close individual performance gaps rapidly.</li>
-            </ul>
-            <div class="role-tags">
-              <strong>Competencies Applied:</strong> Frontline Leadership &bull; Queue &amp; Attendance Governance &bull; Quality Compliance &bull; Performance Metrics
-            </div>
-          </article>
-
-          <!-- Role 3: ABC360 -->
-          <article class="role-block secondary-border">
-            <div class="role-header">
-              <div class="role-title">Faculty Mentor &amp; Team Leader &mdash; <span class="role-company">ABC360</span></div>
-              <div class="role-date">August 2017 &ndash; December 2019</div>
-            </div>
-            <div class="role-sector">Sector: Education &amp; EdTech Operations (Prior role: Instructional Specialist, Aug 2017 &ndash; Nov 2017)</div>
-            <ul class="role-bullets">
-              <li>Mentored instructional delivery teams and standardized quality benchmarks to improve learner satisfaction and session retention.</li>
-              <li>Led formal performance evaluations, onboarding readiness checks, and skill-building workshops for new and tenured specialists.</li>
-            </ul>
-            <div class="role-tags">
-              <strong>Competencies Applied:</strong> Team Mentoring &bull; Quality Benchmarks &bull; Performance Evaluations
-            </div>
-          </article>
-
-          <!-- Role 4: Citibank -->
-          <article class="role-block">
-            <div class="role-header">
-              <div class="role-title">Unit Manager &mdash; <span class="role-company">Citibank</span></div>
-              <div class="role-date">April 2011 &ndash; December 2014</div>
-            </div>
-            <div class="role-sector">Sector: Banking &amp; Finance</div>
-            <ul class="role-bullets">
-              <li>Managed unit collections and banking service operations, guiding specialist teams to meet recovery targets while maintaining strict regulatory and audit compliance.</li>
-              <li>Drove structured call-handling protocols, risk mitigation controls, and daily portfolio tracking across high-volume customer accounts.</li>
-            </ul>
-            <div class="role-tags">
-              <strong>Competencies Applied:</strong> Banking Operations &bull; Unit Collections &bull; Regulatory &amp; Audit Compliance
-            </div>
-          </article>
+      <!-- Portrait Frame -->
+      <div class="p-portrait-frame" onclick="document.getElementById('photo-input').click()" title="Click to upload your headshot photo">
+        <img id="portfolio-photo-img" src="profile.jpg" alt="Vincent Ian Abulucion" onload="this.style.display='block'; document.getElementById('portfolio-photo-placeholder').style.display='none';" onerror="this.style.display='none'; document.getElementById('portfolio-photo-placeholder').style.display='block';" />
+        <div class="p-portrait-placeholder" id="portfolio-photo-placeholder">
+          <strong>VA</strong>
+          Click to upload<br/>your portrait photo
         </div>
+      </div>
+    </section>
 
-        <footer class="sheet-footer">
-          <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
-          <span>Page 2 of 4</span>
-        </footer>
-      </section>
-
-      <!-- ==================== PAGE 3 OF 4 ==================== -->
-      <section class="resume-sheet">
-        <div>
-          <!-- Foundational Experience Block -->
-          <article class="role-block secondary-border" style="margin-bottom: 24px;">
-            <div class="role-header">
-              <div class="role-title">Prior Leadership &amp; Service Foundation &mdash; <span class="role-company">HSBC | eClient Logic | SM Department Store</span></div>
-              <div class="role-date">Foundational Career</div>
-            </div>
-            <div class="role-sector">Sector: Banking, Customer Service &amp; Retail Operations (Includes 2 Years as Collections Associate at HSBC)</div>
-            <p style="font-size: 12.5px; color: var(--slate-text); line-height: 1.5; margin-top: 6px;">
-              Formative frontline roles in international banking collections, customer interactions, client retention, and retail service operations that built a disciplined operational and customer-first foundation.
-            </p>
-          </article>
-
-          <!-- Core Competencies Table -->
-          <div id="competencies">
-            <div class="section-header">
-              <h2 class="section-title">Core Leadership Competencies</h2>
-              <a href="#top" class="top-link">Top &uarr;</a>
-            </div>
-
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Competency Domain</th>
-                  <th>Team Leadership &amp; Execution Capability</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="td-bold">Operations &amp; Service Delivery</td>
-                  <td>Managing end-to-end daily floor workflows, SLA attainment, interval adherence, and workforce capacity alignment across multi-shift BPO teams.</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">People Leadership &amp; Coaching</td>
-                  <td>Guiding frontline specialists through structured 1:1 coaching cadences, call calibrations, attrition prevention, and high-accountability team culture.</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Performance &amp; KPI Optimization</td>
-                  <td>Designing daily scorecard routines, isolating root-cause bottlenecks, and executing corrective action plans to lift productivity and CSAT/QA metrics.</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Healthcare BPO Operations</td>
-                  <td>Domain fluency in healthcare management services, claims and provider workflows, accuracy governance, and client delivery expectations.</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Banking, Sales &amp; Collections</td>
-                  <td>Proven leadership in global banking customer service, unit collections recovery, risk controls, and strict regulatory audit standards.</td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Business Reviews &amp; Quality Assurance</td>
-                  <td>Leading client business reviews, calibration sessions, quality assurance frameworks, and critical escalation resolution.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Academic Credentials Table -->
-          <div id="education">
-            <div class="section-header">
-              <h2 class="section-title">Academic Credentials</h2>
-              <a href="#top" class="top-link">Top &uarr;</a>
-            </div>
-
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th style="width: 44%;">Degree / Program</th>
-                  <th style="width: 32%;">Institution</th>
-                  <th style="width: 24%;">Status / Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <strong style="color: var(--navy-dark);">Master in Public Administration (MPA)</strong><br/>
-                    Graduate coursework focused on organizational governance, institutional leadership, public policy, and administrative ethics.
-                  </td>
-                  <td>Guimaras State University</td>
-                  <td>18 Graduate Units Completed</td>
-                </tr>
-                <tr>
-                  <td>
-                    <strong style="color: var(--navy-dark);">Bachelor of Science in Physical Therapy (BSPT)</strong><br/>
-                    Clinical healthcare science degree instilling analytical rigor, patient advocacy, and medical terminology directly applicable to healthcare BPO operations.
-                  </td>
-                  <td>Riverside College, Bacolod City, Philippines</td>
-                  <td>Graduated March 2001</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <footer class="sheet-footer">
-          <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
-          <span>Page 3 of 4</span>
-        </footer>
-      </section>
-
-      <!-- ==================== PAGE 4 OF 4 ==================== -->
-      <section class="resume-sheet" id="contact">
-        <div>
-          <div class="section-header">
-            <h2 class="section-title">Direct Contact &amp; Recruiter Action Links</h2>
-            <a href="#top" class="top-link">Top &uarr;</a>
-          </div>
-
-          <div class="contact-callout">
-            <div class="contact-callout-intro">
-              Available for Team Leader, Operations Manager, Assistant Manager, and Delivery Lead opportunities in Metro Manila or remote global setups.
-            </div>
-
-            <table class="data-table" style="margin-bottom: 0;">
-              <thead>
-                <tr>
-                  <th style="width: 26%;">Contact Channel</th>
-                  <th style="width: 44%;">Direct Number / Address / Profile</th>
-                  <th style="width: 30%;">Active Link</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="td-bold">Main Phone</td>
-                  <td>+63 945 421 3468 (International) &nbsp;|&nbsp;<br/>09454213468 (Domestic)</td>
-                  <td>
-                    <a href="tel:+639454213468"><strong>Call International (+63)</strong></a><br/>
-                    <a href="tel:09454213468"><strong>Call Domestic (PH)</strong></a>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Backup Phone</td>
-                  <td>+63 942 336 2522 (International) &nbsp;|&nbsp;<br/>09423362522 (Domestic)</td>
-                  <td>
-                    <a href="tel:+639423362522"><strong>Call International (+63)</strong></a><br/>
-                    <a href="tel:09423362522"><strong>Call Domestic (PH)</strong></a>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Primary Email</td>
-                  <td>vincentmirana.10@gmail.com</td>
-                  <td><a href="mailto:vincentmirana.10@gmail.com"><strong>Compose Direct Email</strong></a></td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Alternative Email</td>
-                  <td>abc360.a.abenching1@gmail.com</td>
-                  <td><a href="mailto:abc360.a.abenching1@gmail.com"><strong>Compose Direct Email</strong></a></td>
-                </tr>
-                <tr>
-                  <td class="td-bold">LinkedIn Profile</td>
-                  <td>linkedin.com/in/VIA111514</td>
-                  <td><a href="https://www.linkedin.com/in/VIA111514" target="_blank" rel="noopener noreferrer"><strong>Open LinkedIn Profile</strong></a></td>
-                </tr>
-                <tr>
-                  <td class="td-bold">Interactive Web Portfolio</td>
-                  <td>vincentmirana10-tech.github.io</td>
-                  <td><a href="https://vincentmirana10-tech.github.io" target="_blank" rel="noopener noreferrer"><strong>Launch Live Portfolio</strong></a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <footer class="sheet-footer">
-          <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
-          <span>Page 4 of 4</span>
-        </footer>
-      </section>
-
+    <!-- 4 Interactive KPI Cards -->
+    <div class="kpi-grid">
+      <button type="button" class="kpi-card active" onclick="showKpiDetail(0, this)">
+        <div class="kpi-num">20+ Years</div>
+        <div class="kpi-title">BPO &amp; Floor Leadership</div>
+        <div class="kpi-hint">Click to inspect scope &rarr;</div>
+      </button>
+      <button type="button" class="kpi-card" onclick="showKpiDetail(1, this)">
+        <div class="kpi-num">4 Sectors</div>
+        <div class="kpi-title">Healthcare, Banking &amp; EdTech</div>
+        <div class="kpi-hint">Click to inspect scope &rarr;</div>
+      </button>
+      <button type="button" class="kpi-card" onclick="showKpiDetail(2, this)">
+        <div class="kpi-num">SLA &amp; QA</div>
+        <div class="kpi-title">Delivery &amp; Audit Governance</div>
+        <div class="kpi-hint">Click to inspect scope &rarr;</div>
+      </button>
+      <button type="button" class="kpi-card" onclick="showKpiDetail(3, this)">
+        <div class="kpi-num">BSPT + MPA</div>
+        <div class="kpi-title">Clinical &amp; Admin Credentials</div>
+        <div class="kpi-hint">Click to inspect scope &rarr;</div>
+      </button>
     </div>
 
-    <!-- =====================================================================
-         VIEW 2: INTERACTIVE PORTFOLIO VIEW (ACTIVATED VIA FLIP TOGGLE)
-         ===================================================================== -->
-    <div id="portfolio-view" class="hidden">
-      <div class="portfolio-card">
+    <div class="kpi-detail-drawer" id="kpi-drawer">
+      <span id="kpi-drawer-text">
+        <strong>20+ Years Progressive Leadership:</strong> Led frontline specialists and multi-shift teams across Carelon Global Solutions, OBPO, ABC360, Citibank, and HSBC—bridging hands-on floor supervision with client SLA governance.
+      </span>
+    </div>
+
+    <!-- 4-Tab Floor Governance Playbook -->
+    <section class="p-section" id="p-playbook">
+      <div class="p-sec-header">
+        <h2 class="p-sec-title">Team Leader Floor Governance Playbook</h2>
+        <span class="p-sec-sub">4 Interactive Operational Pillars</span>
+      </div>
+
+      <div class="p-tabs">
+        <button type="button" class="p-tab-btn active" onclick="switchPortfolioTab('ptab-1', this)">1. Intraday SLA &amp; Queue Control</button>
+        <button type="button" class="p-tab-btn" onclick="switchPortfolioTab('ptab-2', this)">2. 1:1 Coaching &amp; QA Calibration</button>
+        <button type="button" class="p-tab-btn" onclick="switchPortfolioTab('ptab-3', this)">3. Escalation &amp; Root-Cause Control</button>
+        <button type="button" class="p-tab-btn" onclick="switchPortfolioTab('ptab-4', this)">4. Attendance, Shrinkage &amp; Retention</button>
+      </div>
+
+      <div id="ptab-1" class="p-tab-content">
+        <h3>Real-Time Interval &amp; Queue Governance</h3>
+        <p>Consistent SLA attainment is won interval-by-interval on the production floor:</p>
+        <ul>
+          <li><strong>Pre-Shift &amp; Mid-Shift Huddles:</strong> Align specialist staffing against forecasted arrival curves, break windows, and intraday backlog.</li>
+          <li><strong>Outlier &amp; AUX Discipline:</strong> Monitor live adherence, AHT, and hold-time variances to intervene early before queue abandonment spikes.</li>
+          <li><strong>Healthcare &amp; Financial Precision:</strong> Apply zero-defect turnaround controls refined across Carelon and Citibank operations.</li>
+        </ul>
+      </div>
+
+      <div id="ptab-2" class="p-tab-content hidden">
+        <h3>Targeted Frontline Coaching &amp; QA Alignment</h3>
+        <p>Turning bottom-quartile performers into steady metric contributors through structured feedback:</p>
+        <ul>
+          <li><strong>Side-by-Side Call &amp; Transaction Audits:</strong> Diagnose specific workflow or behavioral gaps rather than relying on generic metric reminders.</li>
+          <li><strong>Cross-Shift QA Calibrations:</strong> Partner with Quality Assurance leads so scoring criteria stay transparent, objective, and consistent across all shifts.</li>
+          <li><strong>Structured PIP &amp; Skill Plans:</strong> Establish clear weekly coaching milestones with documented action items and follow-up verification.</li>
+        </ul>
+      </div>
+
+      <div id="ptab-3" class="p-tab-content hidden">
+        <h3>Critical Escalation &amp; Risk Mitigation</h3>
+        <p>Protecting client trust and regulatory compliance during high-pressure operational incidents:</p>
+        <ul>
+          <li><strong>Immediate Ownership:</strong> Step into complex customer or client escalations directly, keeping onshore and offshore stakeholders aligned.</li>
+          <li><strong>5-Why Root-Cause Analysis:</strong> Convert recurring escalation triggers into updated SOP checklists and targeted team huddle briefings.</li>
+          <li><strong>Strict Audit Compliance:</strong> Enforce HIPAA/healthcare privacy standards and banking regulatory controls on every transaction.</li>
+        </ul>
+      </div>
+
+      <div id="ptab-4" class="p-tab-content hidden">
+        <h3>Shrinkage Control &amp; Team Retention</h3>
+        <p>Maintaining healthy floor morale while enforcing dependable attendance standards:</p>
+        <ul>
+          <li><strong>Proactive Attendance Tracking:</strong> Address tardiness and unscheduled absence patterns early through supportive, documented check-ins.</li>
+          <li><strong>High-Accountability Floor Culture:</strong> Recognize top performers publicly while coaching struggling specialists with clarity and respect.</li>
+          <li><strong>Smooth New-Hire Ramp:</strong> Bridge the gap between training graduation and live production targets through structured nesting support.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Sector-Filtered Career Track Record -->
+    <section class="p-section" id="p-experience">
+      <div class="p-sec-header">
+        <h2 class="p-sec-title">Leadership Track Record</h2>
+        <span class="p-sec-sub">Filter by Industry Sector</span>
+      </div>
+
+      <div class="p-tabs">
+        <button type="button" class="p-tab-btn active" onclick="filterSector('all', this)">All Sectors (20+ Years)</button>
+        <button type="button" class="p-tab-btn" onclick="filterSector('healthcare', this)">Healthcare BPO</button>
+        <button type="button" class="p-tab-btn" onclick="filterSector('banking', this)">Banking &amp; Collections</button>
+        <button type="button" class="p-tab-btn" onclick="filterSector('bpo', this)">Customer Service &amp; EdTech</button>
+      </div>
+
+      <div class="p-role-card sector-item" data-sector="healthcare">
+        <div class="p-role-top">
+          <div class="p-role-name">Assistant Manager &mdash; <span>Carelon Global Solutions Philippines</span></div>
+          <div class="p-role-date">February 2021 &ndash; August 2025</div>
+        </div>
+        <div class="p-role-sector">Healthcare BPO Operations</div>
+        <ul>
+          <li>Directed daily healthcare BPO operations, capacity alignment, and floor delivery routines to meet client SLAs and quality standards.</li>
+          <li>Guided team leaders and frontline specialists through structured coaching cadences, QA score calibrations, and individualized improvement plans.</li>
+          <li>Managed critical client escalations, root-cause investigations, and cross-functional workflow alignment across onshore and offshore stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="p-role-card sector-item" data-sector="bpo">
+        <div class="p-role-top">
+          <div class="p-role-name">Team Leader &mdash; <span>OBPO</span></div>
+          <div class="p-role-date">August 2020 &ndash; January 2021</div>
+        </div>
+        <div class="p-role-sector">Education &amp; BPO Customer Service Operations</div>
+        <ul>
+          <li>Supervised frontline customer service operations, maintaining daily attendance discipline, queue adherence, and quality compliance targets.</li>
+          <li>Conducted regular side-by-side coaching sessions and scorecard reviews to close individual performance gaps rapidly.</li>
+        </ul>
+      </div>
+
+      <div class="p-role-card sector-item" data-sector="bpo">
+        <div class="p-role-top">
+          <div class="p-role-name">Faculty Mentor &amp; Team Leader &mdash; <span>ABC360</span></div>
+          <div class="p-role-date">August 2017 &ndash; December 2019</div>
+        </div>
+        <div class="p-role-sector">EdTech Operations (Prior Role: Instructional Specialist, Aug 2017 &ndash; Nov 2017)</div>
+        <ul>
+          <li>Mentored instructional teams and standardized delivery quality benchmarks to improve learner satisfaction and session retention.</li>
+          <li>Led formal performance evaluations, onboarding readiness checks, and skill-building workshops for new and tenured specialists.</li>
+        </ul>
+      </div>
+
+      <div class="p-role-card sector-item" data-sector="banking">
+        <div class="p-role-top">
+          <div class="p-role-name">Unit Manager &mdash; <span>Citibank</span></div>
+          <div class="p-role-date">April 2011 &ndash; December 2014</div>
+        </div>
+        <div class="p-role-sector">Global Banking &amp; Unit Collections</div>
+        <ul>
+          <li>Managed unit collections and banking operations, guiding specialist teams to meet recovery targets while maintaining strict regulatory and audit compliance.</li>
+          <li>Drove structured call-handling protocols, risk mitigation controls, and daily portfolio tracking across high-volume accounts.</li>
+        </ul>
+      </div>
+
+      <div class="p-role-card sector-item" data-sector="banking bpo">
+        <div class="p-role-top">
+          <div class="p-role-name">Prior Service Foundation &mdash; <span>HSBC | eClient Logic | SM Department Store</span></div>
+          <div class="p-role-date">Foundational Career</div>
+        </div>
+        <div class="p-role-sector">International Banking Collections (2 Yrs at HSBC), Customer Service &amp; Retail Operations</div>
+        <ul>
+          <li>Built a disciplined frontline foundation in global banking collections at HSBC, customer retention workflows at eClient Logic, and high-volume retail operations at SM Department Store.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Web3Forms Recruiter Quick-Message Form -->
+    <section class="p-section" id="p-contact">
+      <div class="p-sec-header">
+        <h2 class="p-sec-title">Direct Recruiter &amp; Hiring Manager Message</h2>
+        <span class="p-sec-sub">Powered by Web3Forms &bull; Instant Email Delivery</span>
+      </div>
+
+      <form id="recruiter-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- IMPORTANT: Replace YOUR_WEB3FORMS_ACCESS_KEY with your Web3Forms key -->
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+        <input type="hidden" name="subject" value="New Portfolio Inquiry for Vincent Ian Abulucion" />
+        <input type="hidden" name="from_name" value="Vincent Ian Abulucion Web Portfolio" />
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="rec-name">Your Name / Recruiter Name *</label>
+            <input class="form-input" type="text" id="rec-name" name="name" placeholder="e.g., Maria Santos" required />
+          </div>
+          <div class="form-group">
+            <label for="rec-email">Work Email Address *</label>
+            <input class="form-input" type="email" id="rec-email" name="email" placeholder="e.g., maria@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="rec-company">Company / Account</label>
+            <input class="form-input" type="text" id="rec-company" name="company" placeholder="e.g., Healthcare BPO / Operations" />
+          </div>
+          <div class="form-group">
+            <label for="rec-role">Role &amp; Setup</label>
+            <input class="form-input" type="text" id="rec-role" name="role" placeholder="e.g., Team Leader - Night Shift / Hybrid" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 14px;">
+          <label for="rec-msg">Interview Details or Message *</label>
+          <textarea class="form-textarea" id="rec-msg" name="message" rows="3" placeholder="Share role details, preferred schedule, or callback number..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-form" id="form-submit-btn">Send Direct Message to Vincent</button>
+        <div class="form-feedback hidden" id="form-status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: 4-PAGE PRINTABLE RESUME (FLIPPED VIEW & PDF EXPORT)
+       ===================================================================== -->
+  <div id="resume-view" class="resume-wrapper hidden">
+
+    <!-- ==================== PAGE 1 OF 4 ==================== -->
+    <section class="resume-sheet" id="page-1">
+      <div>
         <header class="brand-nav">
           <div class="brand-left">
             <span class="monogram">VA</span>
-            <span class="brand-title">Interactive BPO Team Leader Portfolio</span>
+            <span class="brand-title">Operations Leader Portfolio</span>
           </div>
-          <div class="nav-links">
-            <a href="javascript:void(0)" onclick="toggleView()">&larr; Flip Back to 4-Page Resume</a>
-          </div>
+          <nav class="nav-links" aria-label="Resume Sections">
+            <a href="#r-about">About</a>
+            <a href="#r-profile">Profile</a>
+            <a href="#r-experience">Experience</a>
+            <a href="#r-competencies">Competencies</a>
+            <a href="#r-education">Education</a>
+            <a href="#r-contact">Contact</a>
+          </nav>
         </header>
 
-        <!-- Portfolio Hero -->
-        <div class="profile-card">
+        <div class="profile-card" id="r-about">
           <div class="profile-info">
-            <div class="availability-tag">INTERACTIVE PORTFOLIO VIEW &bull; READY FOR IMMEDIATE DEPLOYMENT</div>
+            <div class="availability-tag">
+              METRO MANILA, PHILIPPINES &bull; AVAILABLE NOW FOR TEAM LEADER &amp; OPERATIONS ROLES
+            </div>
             <h1 class="hero-name">Vincent Ian Abulucion</h1>
             <div class="hero-tagline">
-              BPO Team Leader &amp; Operations Leader &bull; 20+ Years Floor Governance, SLA Attainment &amp; People Coaching
+              Operations &amp; Team Leader | People Development &amp; Service Delivery Governance
             </div>
+
             <div class="contact-grid">
+              <div class="contact-label">Main Phone:</div>
+              <div class="contact-val">
+                <a href="tel:09454213468">09454213468</a> (Domestic)
+                <span class="divider-pipe">|</span>
+                <a href="tel:+639454213468">+63 945 421 3468</a> (Int'l)
+              </div>
+
+              <div class="contact-label">Backup Phone:</div>
+              <div class="contact-val">
+                <a href="tel:09423362522">09423362522</a> (Domestic)
+                <span class="divider-pipe">|</span>
+                <a href="tel:+639423362522">+63 942 336 2522</a> (Int'l)
+              </div>
+
               <div class="contact-label">Primary Email:</div>
               <div class="contact-val">
                 <a href="mailto:vincentmirana.10@gmail.com">vincentmirana.10@gmail.com</a>
-                <button type="button" class="copy-badge" onclick="copyText('vincentmirana.10@gmail.com', this)">Copy</button>
               </div>
-              <div class="contact-label">Mobile / Viber:</div>
+
+              <div class="contact-label">Alt. Email:</div>
               <div class="contact-val">
-                <a href="tel:+639454213468">+63 945 421 3468</a> / <a href="tel:09454213468">09454213468</a>
-                <button type="button" class="copy-badge" onclick="copyText('09454213468', this)">Copy</button>
+                <a href="mailto:abc360.a.abenching1@gmail.com">abc360.a.abenching1@gmail.com</a>
               </div>
+
               <div class="contact-label">LinkedIn:</div>
               <div class="contact-val">
                 <a href="https://www.linkedin.com/in/VIA111514" target="_blank" rel="noopener noreferrer">linkedin.com/in/VIA111514</a>
               </div>
-              <div class="contact-label">Live URL:</div>
+
+              <div class="contact-label">Web Portfolio:</div>
               <div class="contact-val">
                 <a href="https://vincentmirana10-tech.github.io" target="_blank" rel="noopener noreferrer">vincentmirana10-tech.github.io</a>
               </div>
@@ -1141,166 +1453,392 @@
           </div>
 
           <div class="portrait-box" onclick="document.getElementById('photo-input').click()" title="Click to upload your headshot photo">
-            <img id="portfolio-photo-img" src="profile.jpg" alt="Vincent Ian Abulucion" onload="this.style.display='block'; document.getElementById('portfolio-photo-placeholder').style.display='none';" onerror="this.style.display='none'; document.getElementById('portfolio-photo-placeholder').style.display='block';" />
-            <div class="portrait-placeholder" id="portfolio-photo-placeholder">
+            <img id="resume-photo-img" src="profile.jpg" alt="Vincent Ian Abulucion" onload="this.style.display='block'; document.getElementById('resume-photo-placeholder').style.display='none';" onerror="this.style.display='none'; document.getElementById('resume-photo-placeholder').style.display='block';" />
+            <div class="portrait-placeholder" id="resume-photo-placeholder">
               <strong>VA</strong>
               Click to add<br/>your portrait
             </div>
-            <div class="portrait-overlay-hint">Change Photo</div>
           </div>
         </div>
 
-        <!-- Interactive Floor Governance Playbook -->
-        <div style="margin-bottom: 26px;">
-          <div class="section-header">
-            <h2 class="section-title">Interactive Team Leader Floor Playbook</h2>
-            <span style="font-size: 11px; color: var(--slate-muted);">Click tabs to inspect methodology</span>
-          </div>
+        <p class="summary-text">
+          Hands-on Team Leader and Operations Manager with over 20 years of progressive leadership experience across healthcare BPO operations, global banking, customer service, collections, and instructional delivery. Proven track record in stabilizing floor workflows, coaching frontline specialists, enforcing SLA and quality compliance, and resolving critical client escalations.
+        </p>
 
-          <div class="tab-bar">
-            <button type="button" class="tab-btn active" onclick="switchTab('tab-sla', this)">1. Intraday SLA &amp; Queue Control</button>
-            <button type="button" class="tab-btn" onclick="switchTab('tab-coach', this)">2. 1:1 Coaching &amp; QA Calibration</button>
-            <button type="button" class="tab-btn" onclick="switchTab('tab-esc', this)">3. Escalation &amp; Risk Governance</button>
+        <div class="metrics-strip">
+          <div class="metric-cell">
+            <div class="metric-num">20+ Years</div>
+            <div class="metric-sub">BPO &amp; Frontline<br/>Team Leadership</div>
           </div>
-
-          <div id="tab-sla" class="tab-panel">
-            <h4>Real-Time Floor &amp; Interval Management</h4>
-            <p>Consistent SLA delivery starts with disciplined interval tracking rather than end-of-day reactions:</p>
-            <ul>
-              <li><strong>Pre-Shift &amp; Mid-Shift Huddles:</strong> Align headcount against forecasted arrival curves, shrinkage, and break schedules.</li>
-              <li><strong>Outlier Isolation:</strong> Track AHT, AUX/idle states, and hold times per interval to intervene immediately before queue abandonment spikes.</li>
-              <li><strong>Healthcare &amp; Banking Rigor:</strong> Apply strict documentation accuracy and turnaround SLAs refined across Carelon and Citibank operations.</li>
-            </ul>
+          <div class="metric-cell">
+            <div class="metric-num">4 Industries</div>
+            <div class="metric-sub">Healthcare, Banking, BPO<br/>&amp; EdTech</div>
           </div>
-
-          <div id="tab-coach" class="tab-panel hidden">
-            <h4>Targeted Frontline Coaching &amp; Retention</h4>
-            <p>Moving bottom-quartile performers to consistent target attainment through structured feedback:</p>
-            <ul>
-              <li><strong>Side-by-Side Call &amp; Transaction Audits:</strong> Pinpoint exact behavioral or process gaps rather than generic metric reminders.</li>
-              <li><strong>Calibration Alignment:</strong> Partner with QA and operations leadership to ensure scoring standards are transparent and fair across shifts.</li>
-              <li><strong>Attrition Prevention:</strong> Build high-trust floor engagement, clear weekly milestones, and supportive onboarding for new hires.</li>
-            </ul>
+          <div class="metric-cell">
+            <div class="metric-num">SLA &amp; QA</div>
+            <div class="metric-sub">End-to-End Delivery<br/>Governance</div>
           </div>
-
-          <div id="tab-esc" class="tab-panel hidden">
-            <h4>Client Escalation &amp; Root-Cause Resolution</h4>
-            <p>Protecting client trust during high-volume spikes or complex service incidents:</p>
-            <ul>
-              <li><strong>Rapid Containment:</strong> Take ownership of critical escalations immediately, ensuring clear communication with onshore/offshore stakeholders.</li>
-              <li><strong>5-Why Root-Cause Analysis:</strong> Convert repeat escalation patterns into updated SOP checklists and coaching focus areas.</li>
-              <li><strong>Audit &amp; Compliance Readiness:</strong> Maintain zero-defect adherence to data privacy, HIPAA/healthcare protocols, and financial regulatory rules.</li>
-            </ul>
+          <div class="metric-cell">
+            <div class="metric-num">18 MPA Units</div>
+            <div class="metric-sub">Graduate Public<br/>Administration</div>
           </div>
         </div>
 
-        <!-- Sector Filterable Career Highlights -->
-        <div>
+        <div id="r-profile">
           <div class="section-header">
-            <h2 class="section-title">Filter Career Track Record by Sector</h2>
+            <h2 class="section-title">Leadership Profile</h2>
+            <a href="#top-bar" class="top-link">Top &uarr;</a>
           </div>
 
-          <div class="tab-bar">
-            <button type="button" class="tab-btn active" onclick="filterSector('all', this)">All Sectors (20+ Yrs)</button>
-            <button type="button" class="tab-btn" onclick="filterSector('healthcare', this)">Healthcare BPO</button>
-            <button type="button" class="tab-btn" onclick="filterSector('banking', this)">Banking &amp; Collections</button>
-            <button type="button" class="tab-btn" onclick="filterSector('bpo', this)">Customer Service &amp; EdTech</button>
-          </div>
-
-          <div class="sector-item" data-sector="healthcare">
-            <article class="role-block">
-              <div class="role-header">
-                <div class="role-title">Assistant Manager &mdash; <span class="role-company">Carelon Global Solutions Philippines</span></div>
-                <div class="role-date">Feb 2021 &ndash; Aug 2025</div>
-              </div>
-              <div class="role-sector">Healthcare BPO Operations</div>
-              <p style="font-size: 13px;">Led daily healthcare service delivery, capacity alignment, team leader coaching, QA calibrations, and critical client escalations.</p>
-            </article>
-          </div>
-
-          <div class="sector-item" data-sector="bpo">
-            <article class="role-block secondary-border">
-              <div class="role-header">
-                <div class="role-title">Team Leader &mdash; <span class="role-company">OBPO</span></div>
-                <div class="role-date">Aug 2020 &ndash; Jan 2021</div>
-              </div>
-              <div class="role-sector">BPO Customer Service Operations</div>
-              <p style="font-size: 13px;">Supervised frontline customer support teams, enforcing attendance discipline, queue adherence, and rapid scorecard coaching.</p>
-            </article>
-          </div>
-
-          <div class="sector-item" data-sector="bpo">
-            <article class="role-block secondary-border">
-              <div class="role-header">
-                <div class="role-title">Faculty Mentor &amp; Team Leader &mdash; <span class="role-company">ABC360</span></div>
-                <div class="role-date">Aug 2017 &ndash; Dec 2019</div>
-              </div>
-              <div class="role-sector">EdTech &amp; Instructional Delivery</div>
-              <p style="font-size: 13px;">Mentored instructional teams, led quality benchmarks, and managed onboarding readiness and performance evaluations.</p>
-            </article>
-          </div>
-
-          <div class="sector-item" data-sector="banking">
-            <article class="role-block">
-              <div class="role-header">
-                <div class="role-title">Unit Manager &mdash; <span class="role-company">Citibank</span> (Plus 2 Yrs at <span class="role-company">HSBC</span>)</div>
-                <div class="role-date">Apr 2011 &ndash; Dec 2014</div>
-              </div>
-              <div class="role-sector">Global Banking &amp; Unit Collections</div>
-              <p style="font-size: 13px;">Managed unit collections and banking operations, driving recovery KPIs, call-handling discipline, and strict regulatory audit compliance.</p>
-            </article>
-          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Profile Dimension</th>
+                <th>Team Leader &amp; Operations Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-bold">Core Focus</td>
+                <td>BPO Team Leadership, Floor Management, SLA &amp; KPI Governance, Escalation Handling &amp; Frontline Coaching</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Leadership Tenure</td>
+                <td>20+ Years Progressive Multi-Sector Experience across Global &amp; Local Delivery Centers</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Domain Strengths</td>
+                <td>Healthcare BPO Operations, Global Banking, Collections, Customer Service &amp; Instructional Mentoring</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Core Focus Tags</td>
+                <td>BPO Team Leadership &bull; Healthcare Operations &bull; Banking &amp; Collections &bull; SLA &amp; QA Governance &bull; Frontline Coaching</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Academic Background</td>
+                <td>Bachelor of Science in Physical Therapy (BSPT) | Master in Public Administration (18 Graduate Units)</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Work Setup &amp; Location</td>
+                <td>Metro Manila, Philippines &bull; Open to Onsite, Hybrid, or Remote Team Leader &amp; Operations Roles</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
+
+      <footer class="sheet-footer">
+        <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
+        <span>Page 1 of 4</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 2 OF 4 ==================== -->
+    <section class="resume-sheet" id="r-experience">
+      <div>
+        <div class="section-header">
+          <h2 class="section-title">Professional Leadership Experience</h2>
+          <a href="#top-bar" class="top-link">Top &uarr;</a>
+        </div>
+
+        <article class="role-block">
+          <div class="role-header">
+            <div class="role-title">Assistant Manager &mdash; <span class="role-company">Carelon Global Solutions Philippines</span></div>
+            <div class="role-date">February 2021 &ndash; August 2025</div>
+          </div>
+          <div class="role-sector">Sector: Healthcare BPO Operations</div>
+          <ul class="role-bullets">
+            <li>Directed daily healthcare BPO operations, real-time capacity alignment, and floor delivery routines to ensure consistent adherence to client SLAs and quality standards.</li>
+            <li>Guided team leads and frontline specialists through structured coaching cadences, QA score calibrations, and individualized performance improvement plans.</li>
+            <li>Managed critical client escalations, root-cause investigations, and cross-functional workflow alignment across onshore and offshore stakeholders.</li>
+          </ul>
+          <div class="role-tags">
+            <strong>Competencies Applied:</strong> Healthcare Operations &bull; Operational Governance &bull; Frontline Coaching &bull; Business Reviews
+          </div>
+        </article>
+
+        <article class="role-block secondary-border">
+          <div class="role-header">
+            <div class="role-title">Team Leader &mdash; <span class="role-company">OBPO</span></div>
+            <div class="role-date">August 2020 &ndash; January 2021</div>
+          </div>
+          <div class="role-sector">Sector: Education &amp; BPO Customer Service Operations</div>
+          <ul class="role-bullets">
+            <li>Supervised frontline customer service teams, maintaining daily attendance discipline, queue adherence, AHT efficiency, and quality compliance targets.</li>
+            <li>Conducted regular side-by-side coaching sessions, huddles, and scorecard reviews to close individual performance gaps rapidly.</li>
+          </ul>
+          <div class="role-tags">
+            <strong>Competencies Applied:</strong> Frontline Leadership &bull; Queue &amp; Attendance Governance &bull; Quality Compliance &bull; Performance Metrics
+          </div>
+        </article>
+
+        <article class="role-block secondary-border">
+          <div class="role-header">
+            <div class="role-title">Faculty Mentor &amp; Team Leader &mdash; <span class="role-company">ABC360</span></div>
+            <div class="role-date">August 2017 &ndash; December 2019</div>
+          </div>
+          <div class="role-sector">Sector: Education &amp; EdTech Operations (Prior role: Instructional Specialist, Aug 2017 &ndash; Nov 2017)</div>
+          <ul class="role-bullets">
+            <li>Mentored instructional delivery teams and standardized quality benchmarks to improve learner satisfaction and session retention.</li>
+            <li>Led formal performance evaluations, onboarding readiness checks, and skill-building workshops for new and tenured specialists.</li>
+          </ul>
+          <div class="role-tags">
+            <strong>Competencies Applied:</strong> Team Mentoring &bull; Quality Benchmarks &bull; Performance Evaluations
+          </div>
+        </article>
+
+        <article class="role-block">
+          <div class="role-header">
+            <div class="role-title">Unit Manager &mdash; <span class="role-company">Citibank</span></div>
+            <div class="role-date">April 2011 &ndash; December 2014</div>
+          </div>
+          <div class="role-sector">Sector: Banking &amp; Finance</div>
+          <ul class="role-bullets">
+            <li>Managed unit collections and banking service operations, guiding specialist teams to meet recovery targets while maintaining strict regulatory and audit compliance.</li>
+            <li>Drove structured call-handling protocols, risk mitigation controls, and daily portfolio tracking across high-volume customer accounts.</li>
+          </ul>
+          <div class="role-tags">
+            <strong>Competencies Applied:</strong> Banking Operations &bull; Unit Collections &bull; Regulatory &amp; Audit Compliance
+          </div>
+        </article>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
+        <span>Page 2 of 4</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 3 OF 4 ==================== -->
+    <section class="resume-sheet">
+      <div>
+        <article class="role-block secondary-border" style="margin-bottom: 24px;">
+          <div class="role-header">
+            <div class="role-title">Prior Leadership &amp; Service Foundation &mdash; <span class="role-company">HSBC | eClient Logic | SM Department Store</span></div>
+            <div class="role-date">Foundational Career</div>
+          </div>
+          <div class="role-sector">Sector: Banking, Customer Service &amp; Retail Operations (Includes 2 Years as Collections Associate at HSBC)</div>
+          <p style="font-size: 12.5px; color: var(--slate-text); line-height: 1.5; margin-top: 6px;">
+            Formative frontline roles in international banking collections, customer interactions, client retention, and retail service operations that built a disciplined operational and customer-first foundation.
+          </p>
+        </article>
+
+        <div id="r-competencies">
+          <div class="section-header">
+            <h2 class="section-title">Core Leadership Competencies</h2>
+            <a href="#top-bar" class="top-link">Top &uarr;</a>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Competency Domain</th>
+                <th>Team Leadership &amp; Execution Capability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-bold">Operations &amp; Service Delivery</td>
+                <td>Managing end-to-end daily floor workflows, SLA attainment, interval adherence, and workforce capacity alignment across multi-shift BPO teams.</td>
+              </tr>
+              <tr>
+                <td class="td-bold">People Leadership &amp; Coaching</td>
+                <td>Guiding frontline specialists through structured 1:1 coaching cadences, call calibrations, attrition prevention, and high-accountability team culture.</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Performance &amp; KPI Optimization</td>
+                <td>Designing daily scorecard routines, isolating root-cause bottlenecks, and executing corrective action plans to lift productivity and CSAT/QA metrics.</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Healthcare BPO Operations</td>
+                <td>Domain fluency in healthcare management services, claims and provider workflows, accuracy governance, and client delivery expectations.</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Banking, Sales &amp; Collections</td>
+                <td>Proven leadership in global banking customer service, unit collections recovery, risk controls, and strict regulatory audit standards.</td>
+              </tr>
+              <tr>
+                <td class="td-bold">Business Reviews &amp; Quality Assurance</td>
+                <td>Leading client business reviews, calibration sessions, quality assurance frameworks, and critical escalation resolution.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="r-education">
+          <div class="section-header">
+            <h2 class="section-title">Academic Credentials</h2>
+            <a href="#top-bar" class="top-link">Top &uarr;</a>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 44%;">Degree / Program</th>
+                <th style="width: 32%;">Institution</th>
+                <th style="width: 24%;">Status / Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong style="color: var(--navy-dark);">Master in Public Administration (MPA)</strong><br/>
+                  Graduate coursework focused on organizational governance, institutional leadership, public policy, and administrative ethics.
+                </td>
+                <td>Guimaras State University</td>
+                <td>18 Graduate Units Completed</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong style="color: var(--navy-dark);">Bachelor of Science in Physical Therapy (BSPT)</strong><br/>
+                  Clinical healthcare science degree instilling analytical rigor, patient advocacy, and medical terminology directly applicable to healthcare BPO operations.
+                </td>
+                <td>Riverside College, Bacolod City, Philippines</td>
+                <td>Graduated March 2001</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
+        <span>Page 3 of 4</span>
+      </footer>
+    </section>
+
+    <!-- ==================== PAGE 4 OF 4 ==================== -->
+    <section class="resume-sheet" id="r-contact">
+      <div>
+        <div class="section-header">
+          <h2 class="section-title">Direct Contact &amp; Recruiter Action Links</h2>
+          <a href="#top-bar" class="top-link">Top &uarr;</a>
+        </div>
+
+        <div class="contact-callout">
+          <div class="contact-callout-intro">
+            Available for Team Leader, Operations Manager, Assistant Manager, and Delivery Lead opportunities in Metro Manila or remote global setups.
+          </div>
+
+          <table class="data-table" style="margin-bottom: 0;">
+            <thead>
+              <tr>
+                <th style="width: 26%;">Contact Channel</th>
+                <th style="width: 44%;">Direct Number / Address / Profile</th>
+                <th style="width: 30%;">Active Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-bold">Main Phone</td>
+                <td>+63 945 421 3468 (International) &nbsp;|&nbsp;<br/>09454213468 (Domestic)</td>
+                <td>
+                  <a href="tel:+639454213468"><strong>Call International (+63)</strong></a><br/>
+                  <a href="tel:09454213468"><strong>Call Domestic (PH)</strong></a>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-bold">Backup Phone</td>
+                <td>+63 942 336 2522 (International) &nbsp;|&nbsp;<br/>09423362522 (Domestic)</td>
+                <td>
+                  <a href="tel:+639423362522"><strong>Call International (+63)</strong></a><br/>
+                  <a href="tel:09423362522"><strong>Call Domestic (PH)</strong></a>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-bold">Primary Email</td>
+                <td>vincentmirana.10@gmail.com</td>
+                <td><a href="mailto:vincentmirana.10@gmail.com"><strong>Compose Direct Email</strong></a></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Alternative Email</td>
+                <td>abc360.a.abenching1@gmail.com</td>
+                <td><a href="mailto:abc360.a.abenching1@gmail.com"><strong>Compose Direct Email</strong></a></td>
+              </tr>
+              <tr>
+                <td class="td-bold">LinkedIn Profile</td>
+                <td>linkedin.com/in/VIA111514</td>
+                <td><a href="https://www.linkedin.com/in/VIA111514" target="_blank" rel="noopener noreferrer"><strong>Open LinkedIn Profile</strong></a></td>
+              </tr>
+              <tr>
+                <td class="td-bold">Interactive Web Portfolio</td>
+                <td>vincentmirana10-tech.github.io</td>
+                <td><a href="https://vincentmirana10-tech.github.io" target="_blank" rel="noopener noreferrer"><strong>Launch Live Portfolio</strong></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="sheet-footer">
+        <span>Vincent Ian Abulucion | Operations &amp; Team Leader &bull; Metro Manila, Philippines</span>
+        <span>Page 4 of 4</span>
+      </footer>
+    </section>
 
   </div>
 
   <script>
-    let isPortfolioView = false;
+    let isResumeView = false;
+
+    const kpiDetails = [
+      "<strong>20+ Years Progressive Leadership:</strong> Led frontline specialists and multi-shift teams across Carelon Global Solutions, OBPO, ABC360, Citibank, and HSBC—bridging hands-on floor supervision with client SLA governance.",
+      "<strong>4 Core Industries Mastered:</strong> Deep operational domain knowledge across Healthcare BPO, Global Banking &amp; Unit Collections, Customer Service Operations, and EdTech Instructional Delivery.",
+      "<strong>End-to-End SLA &amp; QA Governance:</strong> Proven track record running intraday interval adherence, side-by-side quality calibrations, root-cause escalation analysis, and regulatory audit compliance.",
+      "<strong>BSPT + 18 Graduate MPA Units:</strong> Combines a clinical Bachelor of Science in Physical Therapy (Riverside College) with graduate Public Administration coursework (Guimaras State University)."
+    ];
 
     function toggleView() {
-      isPortfolioView = !isPortfolioView;
-      const resumeView = document.getElementById('resume-view');
+      isResumeView = !isResumeView;
       const portfolioView = document.getElementById('portfolio-view');
+      const resumeView = document.getElementById('resume-view');
       const flipLabel = document.getElementById('flip-btn-label');
       const viewIndicator = document.getElementById('view-indicator');
 
-      if (isPortfolioView) {
-        resumeView.classList.add('hidden');
-        portfolioView.classList.remove('hidden');
-        flipLabel.textContent = 'Flip to 4-Page Resume View';
-        viewIndicator.textContent = 'Viewing: Interactive Portfolio';
-      } else {
+      if (isResumeView) {
         portfolioView.classList.add('hidden');
         resumeView.classList.remove('hidden');
-        flipLabel.textContent = 'Flip to Interactive Portfolio View';
+        document.body.classList.add('resume-mode');
+        flipLabel.textContent = 'Flip to Blue Interactive Portfolio';
         viewIndicator.textContent = 'Viewing: 4-Page Printable Resume';
+      } else {
+        resumeView.classList.add('hidden');
+        portfolioView.classList.remove('hidden');
+        document.body.classList.remove('resume-mode');
+        flipLabel.textContent = 'Flip to 4-Page Printable Resume';
+        viewIndicator.textContent = 'Viewing: Blue Interactive Portfolio';
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function printResume() {
-      if (isPortfolioView) {
+      if (!isResumeView) {
         toggleView();
       }
       setTimeout(() => {
         window.print();
-      }, 150);
+      }, 180);
     }
 
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    function showKpiDetail(index, cardEl) {
+      document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active'));
+      cardEl.classList.add('active');
+      document.getElementById('kpi-drawer-text').innerHTML = kpiDetails[index];
+    }
+
+    function switchPortfolioTab(tabId, btnEl) {
+      document.querySelectorAll('.p-tab-content').forEach(p => p.classList.add('hidden'));
       document.getElementById(tabId).classList.remove('hidden');
-      btnEl.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.parentElement.querySelectorAll('.p-tab-btn').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
     }
 
     function filterSector(sector, btnEl) {
-      btnEl.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.parentElement.querySelectorAll('.p-tab-btn').forEach(b => b.classList.remove('active'));
       btnEl.classList.add('active');
       document.querySelectorAll('.sector-item').forEach(item => {
-        if (sector === 'all' || item.getAttribute('data-sector') === sector) {
+        const sectors = item.getAttribute('data-sector') || '';
+        if (sector === 'all' || sectors.includes(sector)) {
           item.classList.remove('hidden');
         } else {
           item.classList.add('hidden');
@@ -1316,6 +1854,44 @@
       });
     }
 
+    /* Web3Forms AJAX Submission */
+    document.getElementById('recruiter-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById('form-submit-btn');
+      const statusMsg = document.getElementById('form-status-msg');
+      const formData = new FormData(form);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending Message...';
+      statusMsg.classList.remove('hidden');
+      statusMsg.style.color = '#38bdf8';
+      statusMsg.textContent = 'Submitting via Web3Forms...';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+        const data = await response.json();
+        if (data.success) {
+          statusMsg.style.color = '#34d399';
+          statusMsg.textContent = 'Thank you! Your message has been delivered directly to Vincent Ian Abulucion.';
+          form.reset();
+        } else {
+          statusMsg.style.color = '#f87171';
+          statusMsg.textContent = 'Submission note: Please ensure your Web3Forms access_key is configured in index.html, or email vincentmirana.10@gmail.com directly.';
+        }
+      } catch (err) {
+        statusMsg.style.color = '#f87171';
+        statusMsg.textContent = 'Network error. Please reach Vincent directly at vincentmirana.10@gmail.com or +63 945 421 3468.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Direct Message to Vincent';
+      }
+    });
+
+    /* Portrait Photo Persistence */
     function applyPortraitDataUrl(dataUrl) {
       const rImg = document.getElementById('resume-photo-img');
       const pImg = document.getElementById('portfolio-photo-img');
@@ -1339,9 +1915,7 @@
         applyPortraitDataUrl(dataUrl);
         try {
           localStorage.setItem('va_saved_portrait', dataUrl);
-        } catch (err) {
-          // Ignore storage quota warning if image is very large
-        }
+        } catch (err) {}
       };
       reader.readAsDataURL(file);
     });
