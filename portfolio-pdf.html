@@ -141,10 +141,12 @@
                 event.preventDefault();
                 try {
                   const destination = await pdf.getDestination(annotation.dest);
-                  if (!destination) {
+                  const targetPageIndex = destination
+                    ? await pdf.getPageIndex(destination[0])
+                    : annotation.dest === 'top-bar' ? 0 : null;
+                  if (targetPageIndex === null) {
                     return;
                   }
-                  const targetPageIndex = await pdf.getPageIndex(destination[0]);
                   const targetPage = renderedPages[targetPageIndex];
                   if (targetPage) {
                     targetPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
