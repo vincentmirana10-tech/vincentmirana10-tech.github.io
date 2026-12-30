@@ -140,7 +140,9 @@
               link.addEventListener('click', async (event) => {
                 event.preventDefault();
                 try {
-                  const destination = await pdf.getDestination(annotation.dest);
+                  const destination = Array.isArray(annotation.dest)
+                    ? annotation.dest
+                    : await pdf.getDestination(annotation.dest);
                   const targetPageIndex = destination
                     ? await pdf.getPageIndex(destination[0])
                     : annotation.dest === 'top-bar' ? 0 : null;
