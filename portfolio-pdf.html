@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="View Vincent Ian Abulucion's portfolio PDF." />
+  <title>Portfolio PDF | Vincent Ian Abulucion</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f7fafc;
+      background: #09111f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px max(20px, calc((100% - 1120px) / 2));
+      border-bottom: 1px solid rgba(154, 186, 225, .16);
+      background: rgba(7, 17, 31, .94);
+    }
+    header a { color: #66c7f2; font-weight: 700; text-decoration: none; }
+    header .actions { display: flex; flex-wrap: wrap; gap: 18px; }
+    #status { margin: 20px auto; width: min(1120px, calc(100% - 32px)); color: #9fb0c3; }
+    #pages { display: grid; gap: 20px; padding: 0 16px 32px; }
+    .pdf-page {
+      position: relative;
+      width: min(100%, 900px);
+      margin: 0 auto;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .35);
+    }
+    .pdf-page canvas { display: block; width: 100%; height: 100%; }
+    .pdf-link {
+      position: absolute;
+      display: block;
+      border-radius: 2px;
+    }
+    .pdf-link:hover, .pdf-link:focus-visible { outline: 2px solid #3f86f7; outline-offset: 1px; }
+    @media (max-width: 520px) {
+      header { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="./" aria-label="Return to portfolio">Vincent Ian Abulucion · Portfolio</a>
+    <nav class="actions" aria-label="PDF actions">
+      <a href="./">Back to portfolio</a>
+      <a href="Vincent%20Ian%20Abulucion%20_%20Operations%20%26%20Management%20Expert%20Portfolio.pdf" download>Download PDF</a>
+    </nav>
+  </header>
+  <p id="status" role="status">Loading portfolio PDF…</p>
+  <main id="pages" aria-label="Portfolio PDF pages"></main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    const pdfPath = 'Vincent%20Ian%20Abulucion%20_%20Operations%20%26%20Management%20Expert%20Portfolio.pdf';
+    const status = document.querySelector('#status');
+    const pages = document.querySelector('#pages');
+
+    async function renderPortfolio() {
+      if (!window.pdfjsLib) {
+        throw new Error('The PDF viewer library did not load.');
+      }
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument(pdfPath).promise;
+
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+        const page = await pdf.getPage(pageNumber);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const scale = Math.min(1.5, 900 / baseViewport.width);
+        const viewport = page.getViewport({ scale });
+        const pageElement = document.createElement('section');
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        const outputScale = window.devicePixelRatio || 1;
+
+        pageElement.className = 'pdf-page';
+        pageElement.setAttribute('aria-label', `Page ${pageNumber} of ${pdf.numPages}`);
+        pageElement.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+        canvas.width = Math.floor(viewport.width * outputScale);
+        canvas.height = Math.floor(viewport.height * outputScale);
+        pageElement.append(canvas);
+        pages.append(pageElement);
+
+        await page.render({
+          canvasContext: context,
+          viewport,
+          transform: outputScale === 1 ? null : [outputScale, 0, 0, outputScale, 0, 0]
+        }).promise;
+
+        const annotations = await page.getAnnotations({ intent: 'display' });
+        annotations
+          .filter((annotation) => annotation.subtype === 'Link' && annotation.url)
+          .forEach((annotation) => {
+            const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annotation.rect);
+            const left = Math.min(x1, x2);
+            const top = Math.min(y1, y2);
+            const href = new URL(annotation.url, window.location.href);
+            if (!['http:', 'https:', 'mailto:', 'tel:'].includes(href.protocol)) {
+              return;
+            }
+            const link = document.createElement('a');
+            const hostname = href.hostname;
+            const isLinkedIn = hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com');
+
+            link.className = 'pdf-link';
+            link.href = href.href;
+            link.style.left = `${(left / viewport.width) * 100}%`;
+            link.style.top = `${(top / viewport.height) * 100}%`;
+            link.style.width = `${(Math.abs(x2 - x1) / viewport.width) * 100}%`;
+            link.style.height = `${(Math.abs(y2 - y1) / viewport.height) * 100}%`;
+            if (isLinkedIn) {
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.setAttribute('aria-label', 'Open LinkedIn profile in a new tab');
+            } else {
+              link.setAttribute('aria-label', `Open ${annotation.url}`);
+            }
+            pageElement.append(link);
+          });
+      }
+
+      status.textContent = `Portfolio loaded · ${pdf.numPages} pages · LinkedIn links open in a new tab.`;
+    }
+
+    renderPortfolio().catch((error) => {
+      console.error('Unable to render the portfolio PDF.', error);
+      status.textContent = 'The portfolio PDF could not be loaded. Please try again or download the PDF.';
+    });
+  </script>
+</body>
+</html>
