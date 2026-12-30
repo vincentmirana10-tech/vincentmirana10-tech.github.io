@@ -76,6 +76,7 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc =
         'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       const pdf = await pdfjsLib.getDocument(pdfPath).promise;
+      const renderedPages = [];
 
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
         const page = await pdf.getPage(pageNumber);
@@ -94,6 +95,7 @@
         canvas.height = Math.floor(viewport.height * outputScale);
         pageElement.append(canvas);
         pages.append(pageElement);
+        renderedPages.push(pageElement);
 
         await page.render({
           canvasContext: context,
@@ -103,31 +105,54 @@
 
         const annotations = await page.getAnnotations({ intent: 'display' });
         annotations
-          .filter((annotation) => annotation.subtype === 'Link' && annotation.url)
+          .filter((annotation) => annotation.subtype === 'Link' && (annotation.url || annotation.dest))
           .forEach((annotation) => {
             const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(annotation.rect);
             const left = Math.min(x1, x2);
             const top = Math.min(y1, y2);
-            const href = new URL(annotation.url, window.location.href);
-            if (!['http:', 'https:', 'mailto:', 'tel:'].includes(href.protocol)) {
-              return;
-            }
             const link = document.createElement('a');
-            const hostname = href.hostname;
-            const isLinkedIn = hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com');
 
             link.className = 'pdf-link';
-            link.href = href.href;
             link.style.left = `${(left / viewport.width) * 100}%`;
             link.style.top = `${(top / viewport.height) * 100}%`;
             link.style.width = `${(Math.abs(x2 - x1) / viewport.width) * 100}%`;
             link.style.height = `${(Math.abs(y2 - y1) / viewport.height) * 100}%`;
-            if (isLinkedIn) {
-              link.target = '_blank';
-              link.rel = 'noopener noreferrer';
-              link.setAttribute('aria-label', 'Open LinkedIn profile in a new tab');
+
+            if (annotation.url) {
+              const href = new URL(annotation.url, window.location.href);
+              if (!['http:', 'https:', 'mailto:', 'tel:'].includes(href.protocol)) {
+                return;
+              }
+              const hostname = href.hostname;
+              const isLinkedIn = hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com');
+
+              link.href = href.href;
+              if (isLinkedIn) {
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.setAttribute('aria-label', 'Open LinkedIn profile in a new tab');
+              } else {
+                link.setAttribute('aria-label', `Open ${annotation.url}`);
+              }
             } else {
-              link.setAttribute('aria-label', `Open ${annotation.url}`);
+              link.href = '#';
+              link.setAttribute('aria-label', 'Navigate within the portfolio PDF');
+              link.addEventListener('click', async (event) => {
+                event.preventDefault();
+                try {
+                  const destination = await pdf.getDestination(annotation.dest);
+                  if (!destination) {
+                    return;
+                  }
+                  const targetPageIndex = await pdf.getPageIndex(destination[0]);
+                  const targetPage = renderedPages[targetPageIndex];
+                  if (targetPage) {
+                    targetPage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                } catch (error) {
+                  console.error('Unable to navigate to the PDF destination.', error);
+                }
+              });
             }
             pageElement.append(link);
           });
